@@ -9,7 +9,7 @@
 <meta property="og:title" content="dipCloud · Kdip">
 <meta property="og:description" content="Have a click around, join the club, just dip.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="drop-art.webp">
+<meta property="og:image" content="just-dip-art.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet">
@@ -106,18 +106,29 @@ h1 em{font-style:italic;font-weight:900;font-variation-settings:"wdth" 125}
 .chead h2{margin:0}
 .tag{margin-left:auto;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--dim);white-space:nowrap}
 .sub{font-size:15px;color:var(--dim);margin:0}
-/* VIP drop: cover art with the play button on it, swaps to the SoundCloud visual player when the track is public */
-.art{position:relative;margin-top:14px;aspect-ratio:1;border-radius:14px;overflow:hidden;background:radial-gradient(60% 60% at 50% 45%,#2a2a2c,#08080a);box-shadow:0 0 0 1px var(--line)}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.78));pointer-events:none}
-.art:hover img{transform:scale(1.03)}
-.artmeta{position:absolute;left:16px;right:84px;bottom:14px;z-index:1;pointer-events:none}
-.artmeta strong{display:block;font-size:clamp(24px,3vw,30px);line-height:1;font-weight:900;font-style:italic;font-variation-settings:"wdth" 125;letter-spacing:-.01em}
-.artmeta span{display:block;margin-top:6px;font-size:13px;color:var(--dim)}
-.artplay{position:absolute;inset:0;z-index:2;border-radius:inherit}
-.artplay b{position:absolute;right:14px;bottom:14px;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 28px rgba(255,255,255,.35);transition:transform .15s}
-.artplay b::after{content:"";border-left:16px solid #0a0a0a;border-block:10px solid transparent;margin-left:5px}
-.artplay:hover b{transform:scale(1.06)}
+/* VIP drop: track card (art, title, waveform) that sends people to SoundCloud; swaps to the real player once the track is public */
+.scard{display:block;margin-top:14px;border-radius:14px;overflow:hidden;background:#0b0b0c;box-shadow:0 0 0 1px var(--line);text-decoration:none;color:#fff;transition:box-shadow .2s,transform .2s}
+.scard:hover,.scard:focus-visible{box-shadow:0 0 0 1.5px #fff,0 0 40px rgba(255,255,255,.18);transform:translateY(-1px)}
+.sart{position:relative;aspect-ratio:1;overflow:hidden;background:#111}
+.sart img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.scard:hover .sart img{transform:scale(1.03)}
+.sbadge{position:absolute;top:12px;right:12px;font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;background:rgba(10,10,11,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.sbody{padding:14px 14px 12px}
+.srow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center}
+.splay{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 24px rgba(255,255,255,.3);transition:transform .15s}
+.splay::after{content:"";border-left:15px solid #0a0a0a;border-block:9px solid transparent;margin-left:5px}
+.scard:hover .splay{transform:scale(1.06)}
+.srow strong{display:block;font-size:20px;line-height:1.1;font-weight:900;font-style:italic;font-variation-settings:"wdth" 118;letter-spacing:-.01em}
+.srow span{display:block;font-size:13px;color:var(--dim);margin-top:3px}
+.swave{position:relative;margin-top:12px;height:64px}
+.swave svg{display:block;width:100%;height:100%}
+.swave rect{fill:rgba(255,255,255,.42);transition:fill .25s}
+.swave .lo rect{fill:rgba(255,255,255,.16)}
+.scard:hover .swave .hi rect{fill:#fff}
+.scard:hover .swave .lo rect{fill:rgba(255,255,255,.34)}
+.stime{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;margin-top:4px}
+.scta{display:block;margin-top:10px;font-size:14px;font-weight:700}
+.scta::after{content:" \2192"}
 .sc,.sp{margin-top:14px;border-radius:12px;overflow:hidden;background:#111;box-shadow:0 0 0 1px var(--line)}
 .sc iframe,.sp iframe{display:block;width:100%;border:0;filter:grayscale(1) contrast(1.05);transition:filter .5s}
 .sc iframe{aspect-ratio:1;height:auto;min-height:300px}
@@ -264,11 +275,15 @@ td button:hover{background:rgba(255,255,255,.1)}
     <section class="card" id="mix" aria-label="VIP Drops">
       <div class="chead"><h2>VIP Drops</h2><span class="tag">new every week</span></div>
       <p class="sub">Fresh Kdip every week till the year's out. This week's:</p>
-      <div class="art" id="art">
-        <img id="artimg" src="drop-art.webp" alt="" width="560" height="560" decoding="async">
-        <div class="artmeta"><strong id="sctitle">Just Dip</strong><span id="scsub">Club Mix · Kdip</span></div>
-        <a class="artplay" id="scfall" href="https://soundcloud.com/itskdip/just-dip-club-mix" target="_blank" rel="noopener" aria-label="Play Just Dip (Club Mix) on SoundCloud"><b aria-hidden="true"></b></a>
-      </div>
+      <a class="scard" id="art" href="https://soundcloud.com/itskdip/just-dip-club-mix" target="_blank" rel="noopener" aria-label="Just Dip (Club Mix) by Kdip. Follow on SoundCloud to unlock and play">
+        <div class="sart"><img id="artimg" src="just-dip-art.webp" alt="" width="615" height="616" decoding="async"><span class="sbadge" id="sbadge">Follower exclusive</span></div>
+        <div class="sbody">
+          <div class="srow"><b class="splay" aria-hidden="true"></b><div><strong id="sctitle">Just Dip (Club Mix)</strong><span id="scsub">[vip prototype] · Kdip · Techno</span></div></div>
+          <div class="swave" id="swave" aria-hidden="true"></div>
+          <div class="stime" aria-hidden="true"><span>0:00</span><span id="sclen">4:00</span></div>
+          <span class="scta" id="scta">Follow on SoundCloud to unlock</span>
+        </div>
+      </a>
       <div class="sc" id="scwrap" hidden><iframe id="sc" title="Just Dip (Club Mix) by Kdip on SoundCloud" loading="lazy" allow="autoplay; encrypted-media" scrolling="no"></iframe></div>
       <a class="sc-link" id="sclink" href="https://soundcloud.com/itskdip/just-dip-club-mix" target="_blank" rel="noopener" hidden>Player not loading? Play it on SoundCloud</a>
     </section>
@@ -301,8 +316,7 @@ td button:hover{background:rgba(255,255,255,.1)}
     </section>
 
     <footer>
-      <span>© 2026 Kdip &amp; Se7en Productions.</span>
-      <span>All rights reserved.</span>
+      <span>© 2026 Kdip &amp; Se7en Productions. All rights reserved.</span>
     </footer>
   </div>
 </main>
@@ -313,7 +327,9 @@ td button:hover{background:rgba(255,255,255,.1)}
 const CONFIG={
   DROP:null,
   TRACK_URL:"https://soundcloud.com/itskdip/just-dip-club-mix",   // this week's VIP drop (full soundcloud.com link)
-  TRACK_PUBLIC:false,    // flip to true once the track is public (followers-only tracks can't embed) and the player shows on the page
+  TRACK_PUBLIC:false,
+  TRACK_ART:"just-dip-art.webp",
+  WAVE:[100,92,89,78,92,92,92,91,91,92,71,92,92,91,74,91,91,85,77,88,91,89,68,31,56,41,39,34,57,60,52,49,53,57,77,57,58,38,92,92,92,85,92,89,78,91,92,92,86,86,89,89,74,79,91,88,83,89,94,89,83,94,89,89,81,91,92,92,45,59,58,57,39,39,39,44,42,66,58,55,55,61,61,59,47,74,55,75,94,62,91,92,91,92,91,92,96,92,81,89,92,92,89,86,91,81,94,94,92,89,76,70,62,40,34,36,33,26,22,15],    // flip to true once the track is public (followers-only tracks can't embed) and the player shows on the page
   PLAYLIST_ID:"3HrWyi6ZCQyw6yGVARX7jd",   // Good Drums vol. 01
   FORM_ACTION:"",        // https://docs.google.com/forms/d/e/XXXX/formResponse
   FIELDS:{name:"",email:"",handle:""},   // entry.123456 ids from "Get pre-filled link"
@@ -345,8 +361,15 @@ const tick=()=>{if(!drop){$("count").innerHTML="";return;}const d=drop-Date.now(
 tick();setInterval(tick,1000);
 /* embeds (SoundCloud, Spotify) only run on the real site; the preview shows the art cards */
 const EMBED=CONFIG.EMBED_HOSTS.test(location.hostname);
-assetsReady.then(A=>{$("artimg").src=src("drop-art.webp",A);});
-$("sclink").href=$("scfall").href=CONFIG.TRACK_URL;
+assetsReady.then(A=>{$("artimg").src=src(CONFIG.TRACK_ART,A);});
+$("sclink").href=$("art").href=CONFIG.TRACK_URL;
+/* waveform drawn from the real track's shape, top bars + soft reflection like SoundCloud */
+{const w=CONFIG.WAVE,n=w.length,bw=100/n,ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),hi=document.createElementNS(ns,"g"),lo=document.createElementNS(ns,"g");
+ svg.setAttribute("viewBox","0 0 100 64");svg.setAttribute("preserveAspectRatio","none");hi.setAttribute("class","hi");lo.setAttribute("class","lo");
+ w.forEach((v,i)=>{const h=Math.max(2,v*.42),x=i*bw,d=calm?0:i*4;
+   const a=document.createElementNS(ns,"rect");a.setAttribute("x",x);a.setAttribute("y",42-h);a.setAttribute("width",bw*.62);a.setAttribute("height",h);a.style.transitionDelay=d+"ms";hi.appendChild(a);
+   const b=document.createElementNS(ns,"rect");b.setAttribute("x",x);b.setAttribute("y",43);b.setAttribute("width",bw*.62);b.setAttribute("height",h*.5);b.style.transitionDelay=d+"ms";lo.appendChild(b);});
+ svg.append(hi,lo);$("swave").appendChild(svg);}
 if(EMBED&&CONFIG.TRACK_PUBLIC&&/^https:\/\/soundcloud\.com\//.test(CONFIG.TRACK_URL)){
   $("sc").src="https://w.soundcloud.com/player/?"+new URLSearchParams({url:CONFIG.TRACK_URL,color:"#111111",auto_play:"false",hide_related:"true",show_comments:"false",show_teaser:"false",visual:"true"});
   $("scwrap").hidden=false;$("sclink").hidden=false;$("art").hidden=true;}
