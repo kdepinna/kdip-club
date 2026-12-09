@@ -201,38 +201,38 @@ td button:hover{background:rgba(255,255,255,.1)}
 }
 
 /* ---------- test gate (soft: lives in public code, remove block + #gate script at launch) ---------- */
-.gate{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px;background:radial-gradient(70% 60% at 50% 45%,#1a1a1c,#050506 75%)}
-.gate form{display:grid;gap:12px;width:min(320px,100%);text-align:center}
-.gate h1{margin:0;font-style:italic;font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(28px,8vw,44px);letter-spacing:-.02em}
-.gate p{margin:0;color:var(--dim);font-size:14px}
-.gate input{font:inherit;font-size:18px;text-align:center;letter-spacing:.3em;padding:12px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink)}
-.gate button{font-weight:800;font-style:italic;padding:12px;border-radius:999px;border:0;background:#fff;color:#0a0a0a;cursor:pointer}
-.gate .err{color:#ff8a8a;min-height:1.2em}
-html.gated body>:not(.gate){visibility:hidden}
+.tgate{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px;background:radial-gradient(70% 60% at 50% 45%,#1a1a1c,#050506 75%)}
+.tgate form{display:grid;gap:12px;width:min(320px,100%);text-align:center}
+.tgate h1{margin:0;font-style:italic;font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(28px,8vw,44px);letter-spacing:-.02em}
+.tgate p{margin:0;color:var(--dim);font-size:14px}
+.tgate input{font:inherit;font-size:18px;text-align:center;letter-spacing:.3em;padding:12px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink)}
+.tgate button{font-weight:800;font-style:italic;padding:12px;border-radius:999px;border:0;background:#fff;color:#0a0a0a;cursor:pointer}
+.tgate .err{color:#ff8a8a;min-height:1.2em}
+html.gated body>:not(.tgate){visibility:hidden}
 </style>
 </head>
 <body>
-<div class="gate" id="gate" hidden>
-  <form id="gate-f" autocomplete="off">
+<div class="tgate" id="tgate" hidden>
+  <form id="tgate-f" autocomplete="off">
     <h1>dipCloud</h1>
     <p>Testing in progress. Got the code?</p>
-    <input id="gate-i" type="password" inputmode="numeric" aria-label="Access code" placeholder="····" required>
+    <input id="tgate-i" type="password" inputmode="numeric" aria-label="Access code" placeholder="····" required>
     <button type="submit">Let me in</button>
-    <div class="err" id="gate-e" aria-live="polite"></div>
+    <div class="err" id="tgate-e" aria-live="polite"></div>
   </form>
 </div>
 <script>
 (function(){
-  var H="8266498d969081c29737b8daeb5b51d60e56d008fff243a39d16c3032d42f6cf",root=document.documentElement,g=document.getElementById("gate");
-  if(!root.classList.contains("gated"))return;
-  g.hidden=false;var i=document.getElementById("gate-i");setTimeout(function(){i.focus()},50);
-  document.getElementById("gate-f").addEventListener("submit",async function(e){
+  var H="8266498d969081c29737b8daeb5b51d60e56d008fff243a39d16c3032d42f6cf",root=document.documentElement,g=document.getElementById("tgate");
+  if(!root.classList.contains("gated")){g.remove();return;}
+  g.hidden=false;var i=document.getElementById("tgate-i");setTimeout(function(){i.focus()},50);
+  document.getElementById("tgate-f").addEventListener("submit",async function(e){
     e.preventDefault();
     var v=i.value.trim(),ok;
     if(window.crypto&&crypto.subtle){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));ok=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")===H}
     else ok=v===[49,57,56,56].map(function(c){return String.fromCharCode(c)}).join("");
     if(ok){try{localStorage.setItem("kdip_gate","ok")}catch(_){}root.classList.remove("gated");g.remove();}
-    else{document.getElementById("gate-e").textContent="Nope, try again";i.value="";i.focus();}
+    else{document.getElementById("tgate-e").textContent="Nope, try again";i.value="";i.focus();}
   });
 })();
 </script>
