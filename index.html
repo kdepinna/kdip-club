@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>dipCloud · Kdip</title>
-<meta name="description" content="Welcome to the dipCloud. Stream the latest Kdip VIP drop, join the club for free downloads, and dig into Good Drums vol. 01.">
+<meta name="description" content="dipCloud v.0.1. Stream the latest Kdip VIP drop, join the club for free downloads, and dig into Good Drums vol. 01.">
 <meta name="robots" content="noindex,nofollow">
 <script>try{if(localStorage.getItem("kdip_gate")!=="ok")document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
 <meta name="theme-color" content="#060607">
 <meta property="og:title" content="dipCloud · Kdip">
-<meta property="og:description" content="Have a click around, join the club, just dip.">
+<meta property="og:description" content="dipCloud v.0.1">
 <meta property="og:type" content="website">
 <meta property="og:image" content="just-dip-art.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -279,8 +279,7 @@ html.gated body>:not(.tgate){visibility:hidden}
     <p class="plur">Please Rave in Peace, Love, Unity, and Respect.</p>
 
     <section class="drop" aria-label="Welcome">
-      <h1>Welcome to the<br><em>dipCloud</em></h1>
-      <p class="date" id="dateline">Have a click around, join the club, just dip.</p>
+      <h1><em>dipCloud</em> v.0.1</h1>
       <div class="count" id="count" aria-live="polite"></div>
       <div class="pills">
         <details class="dd" id="listendd">
@@ -391,7 +390,7 @@ const src=(name,A)=>A&&A[name]?A[name]:name;
 /* ---------- countdown + links ---------- */
 const drop=CONFIG.DROP?new Date(CONFIG.DROP).getTime():0;
 const tick=()=>{if(!drop){$("count").innerHTML="";return;}const d=drop-Date.now();
-  if(d<=0){$("count").innerHTML="";$("dateline").textContent="Out now. Turn it up.";return;}
+  if(d<=0){$("count").innerHTML="";const dl=$("dateline");if(dl)dl.textContent="Out now. Turn it up.";return;}
   const p=[["days",86400000],["hrs",3600000],["min",60000],["sec",1000]];let r=d;
   $("count").innerHTML=p.map(([l,ms])=>{const n=Math.floor(r/ms);r-=n*ms;return `<div><strong>${String(n).padStart(2,"0")}</strong><span>${l}</span></div>`;}).join("");};
 tick();setInterval(tick,1000);
