@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>dipCloud · Kdip</title>
 <meta name="description" content="dipCloud v.0.1. Stream the latest Kdip VIP drop, join the club for free downloads, and dig into Good Drums vol. 01.">
-<meta name="robots" content="noindex,nofollow">
-<script>try{if(localStorage.getItem("kdip_gate")!=="ok")document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
 <meta name="theme-color" content="#060607">
 <meta property="og:title" content="dipCloud · Kdip">
 <meta property="og:description" content="dipCloud v.0.1">
@@ -206,16 +204,6 @@ td button:hover{background:rgba(255,255,255,.1)}
 .panel{right:max(12px,env(safe-area-inset-right,0px));left:max(12px,env(safe-area-inset-left,0px));width:auto;top:auto;bottom:max(12px,env(safe-area-inset-bottom,0px));max-height:72svh}
 }
 
-/* ---------- test gate (soft: lives in public code, remove block + #gate script at launch) ---------- */
-.tgate{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px;background:radial-gradient(70% 60% at 50% 45%,#1a1a1c,#050506 75%)}
-.tgate form{display:grid;gap:12px;width:min(320px,100%);text-align:center}
-.tgate h1{margin:0;font-style:italic;font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(28px,8vw,44px);letter-spacing:-.02em}
-.tgate p{margin:0;color:var(--dim);font-size:14px}
-.tgate input{font:inherit;font-size:18px;text-align:center;letter-spacing:.3em;padding:12px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink)}
-.tgate button{font-weight:800;font-style:italic;padding:12px;border-radius:999px;border:0;background:#fff;color:#0a0a0a;cursor:pointer}
-.tgate .err{color:#ff8a8a;min-height:1.2em}
-html.gated body>:not(.tgate){visibility:hidden}
-
 /* ---------- comic speech bubble ---------- */
 .bub{position:fixed;z-index:4;left:calc(38% + min(12vmin,120px));top:max(14px,calc(50% - min(30vmin,300px) - 130px));width:auto;min-width:180px;max-width:min(300px,34vw);background:#fff;color:#0a0a0a;border:4px solid #0a0a0a;border-radius:44% 48% 46% 42%/52% 46% 50% 48%;box-shadow:0 0 0 3px #fff,7px 9px 0 3px rgba(0,0,0,.55);padding:28px 34px;text-align:center;cursor:pointer;transform-origin:10% 100%;opacity:0;visibility:hidden}
 .bub p{margin:0;font-weight:800;font-variation-settings:"wdth" 112;text-transform:uppercase;font-size:clamp(14px,1.2vw,17px);line-height:1.3;letter-spacing:.03em;text-wrap:balance}
@@ -234,30 +222,6 @@ html.gated body>:not(.tgate){visibility:hidden}
 </style>
 </head>
 <body>
-<div class="tgate" id="tgate" hidden>
-  <form id="tgate-f" autocomplete="off">
-    <h1>dipCloud</h1>
-    <p>Testing in progress. Got the code?</p>
-    <input id="tgate-i" type="password" inputmode="numeric" aria-label="Access code" placeholder="····" required>
-    <button type="submit">Let me in</button>
-    <div class="err" id="tgate-e" aria-live="polite"></div>
-  </form>
-</div>
-<script>
-(function(){
-  var H="8266498d969081c29737b8daeb5b51d60e56d008fff243a39d16c3032d42f6cf",root=document.documentElement,g=document.getElementById("tgate");
-  if(!root.classList.contains("gated")){g.remove();return;}
-  g.hidden=false;var i=document.getElementById("tgate-i");setTimeout(function(){i.focus()},50);
-  document.getElementById("tgate-f").addEventListener("submit",async function(e){
-    e.preventDefault();
-    var v=i.value.trim(),ok;
-    if(window.crypto&&crypto.subtle){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));ok=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")===H}
-    else ok=v===[49,57,56,56].map(function(c){return String.fromCharCode(c)}).join("");
-    if(ok){try{localStorage.setItem("kdip_gate","ok")}catch(_){}root.classList.remove("gated");g.remove();}
-    else{document.getElementById("tgate-e").textContent="Nope, try again";i.value="";i.focus();}
-  });
-})();
-</script>
 <div class="stage" aria-hidden="true">
   <div class="flick"><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="floor"></div></div>
   <canvas id="dust"></canvas>
